@@ -7,8 +7,8 @@ const FEATHER := 4.0
 const ROAD_TEXTURE := 1
 ## centre x, centre z, half width, half depth, height, yaw (the same yaw as the thing on it)
 const PADS: Array[Array] = [
-	[344.0, -76.0, 5.5, 4.5, -13.04, -3.14],
-	[356.5, -77.2, 4.5, 4.5, -13.03, -3.14],
+	[-80.0, -180.0, 5.5, 4.5, -12.16, -1.18],
+	[-85.9, -191.1, 4.5, 4.5, -12.26, -1.18],
 ]
 
 
