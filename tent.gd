@@ -9,9 +9,10 @@ const HOME_SCRIPT := "res://world/buildings/authored_home.gd"
 const HOME_KIND := "mare_fair_tent"
 const DOORWAY_SCRIPT := "res://world/buildings/open_doorway.gd"
 const PLACE_ID := "house:mare_fair_tent"
-## On flat meadow at the east edge of town, the door facing the road 9 m away.
-const POSE := Vector3(269.4, -12.06, -128.2)
-const YAW := -2.75
+## On open meadow east of town, clear of the town's buildings, props, trees and reserved sites,
+## the door facing the road 10 m away.
+const POSE := Vector3(344.0, -13.04, -76.0)
+const YAW := -3.14
 const STRIPES := preload("res://mods/mare_fair/envelope.gdshader")
 const FITTINGS := preload("res://world/vehicles/balloon/basket.gd")
 const DOUBLE_BED := "res://world/props/household/double-pony-bed.glb"
