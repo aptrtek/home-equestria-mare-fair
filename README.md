@@ -77,6 +77,10 @@ Fair Flyer's sun hat and Morning Mimosa's and Fun Raiser's glasses are worn by d
 
 You can also take one off by hand and carry it. On desktop, look at it and press **Y**. In VR, put a free hand at her head and pull the trigger. Do the same while holding it to put it back, or hand it to her as a gift. Taking it without asking is up to her: a friend may laugh, and anypony else will mind. A sleeping pony who trusts you stays asleep. One who doesn't wakes up cross and keeps it.
 
+## Other mods
+
+**Unfplap.** When [unfplap](https://github.com/rumpcrusader/unfplap) (0.7 or newer) is installed, Mare Fair registers the mascots with it through its public cross-mod API. They show up under their own names in its settings, and each starts with a profile that fits her character. You can change those profiles there. Soirée is the exception: Mare Fair marks her as never available, and unfplap's settings cannot turn that back on. Without unfplap, nothing changes.
+
 ## Working on the mod
 
 You need the game's source project, the `source-data` zips from the matching release, and Godot
