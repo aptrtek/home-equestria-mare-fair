@@ -6,6 +6,9 @@ extends Node
 const BALLOON := preload("res://mods/mare_fair/balloon.gd")
 const TENT := preload("res://mods/mare_fair/tent.gd")
 const SITE := preload("res://mods/mare_fair/site_pad.gd")
+const CAMP := preload("res://mods/mare_fair/site.gd")
+const PLACES := "res://world/ui/named_map_places.gd"
+const LANDMARK := "landmark:mare_fair_tent"
 const PONY := "res://world/characters/background/background_pony.gd"
 const GLASSES := "res://world/characters/background/accessories/vinyl_glasses.scn"
 const IDS: Array[String] = ["fair_flyer", "soiree", "matinee", "morning_mimosa", "fun_raiser"]
@@ -47,11 +50,28 @@ var _dressed: Dictionary = {}
 
 func _ready() -> void:
 	_add_map_icons()
+	_place_landmark()
 	add_child(preload("res://mods/mare_fair/hand_wear.gd").new())
 	add_child(preload("res://mods/mare_fair/unfplap.gd").new())
 	Mods.on_node(PONY, _dress)
 	Mods.world_ready.connect(_on_world)
 	if is_instance_valid(Mods.game): _on_world(Mods.game)
+
+
+## The map's "Mare Fair Tent" label comes from the merged named_map_places.json, which holds the
+## site without the Ponyville Overhaul. The map reads that file once into a cache; with the
+## Overhaul on, the cached row is moved to the camp's actual site. The file itself is unchanged.
+func _place_landmark() -> void:
+	var places := load(PLACES) as GDScript
+	if places == null: return
+	places.call("defaults")
+	var document: Variant = places.get("_document")
+	if not document is Dictionary: return
+	var at := CAMP.tent_position()
+	for row: Variant in (document as Dictionary).get("places", []):
+		if row is Dictionary and str((row as Dictionary).get("id", "")) == LANDMARK:
+			row.x = at.x
+			row.z = at.z
 
 
 ## The map draws each pony's icon from one shared atlas (world/ui/pony_map_data.gd). The mares'

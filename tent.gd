@@ -9,11 +9,8 @@ const HOME_SCRIPT := "res://world/buildings/authored_home.gd"
 const HOME_KIND := "mare_fair_tent"
 const DOORWAY_SCRIPT := "res://world/buildings/open_doorway.gd"
 const PLACE_ID := "house:mare_fair_tent"
-## On open meadow west of town, the door facing the north-west road 12 m away. Clear of the canals
-## and rivers, the town's buildings, props, trees and reserved sites, and level enough that its pad
-## moves the ground by no more than about 0.15 m.
-const POSE := Vector3(-164.0, -16.51, -164.0)
-const YAW := 1.18
+## Where it stands (with or without the Ponyville Overhaul) is site.gd's choice.
+const CAMP := preload("res://mods/mare_fair/site.gd")
 const STRIPES := preload("res://mods/mare_fair/envelope.gdshader")
 const FITTINGS := preload("res://world/vehicles/balloon/basket.gd")
 const DOUBLE_BED := "res://world/props/household/double-pony-bed.glb"
@@ -37,6 +34,7 @@ const TABLE := "res://world/buildings/fluttershy/interior/round_table.glb"
 const TABLE_SCALE := 1.5
 const TABLE_TOP := 0.537
 const TABLE_AT := Vector3(2.9, 0.0, -2.5)
+const SITE := preload("res://mods/mare_fair/site_pad.gd")
 const LAMP := "res://world/props/lamps/kit_lamp.gd"
 ## The same size and even scale as the game's own house beds (house_beds.gd).
 const BED_SIZE := Vector3(2.05, 1.1, 2.1)
@@ -51,8 +49,8 @@ static func attach(town: Node) -> void:
 	var node := (load("res://mods/mare_fair/tent.gd") as Script).new() as Node3D
 	node.name = "MareFairTent"
 	town.add_child(node)
-	node.global_position = POSE
-	node.rotation.y = YAW
+	node.global_position = CAMP.tent_position()
+	node.rotation.y = CAMP.tent_yaw()
 
 
 func _ready() -> void:
@@ -73,9 +71,11 @@ func _process(_delta: float) -> void:
 		# Grass can be rebuilt as the player travels; re-registering an unchanged footprint is free.
 		get_tree().call_group("grass_footprints", "add_exclusion", GRASS_TOKEN, global_transform, Vector2(HALF_X + 0.15, HALF_Z + 0.15))
 		return
-	# The tent stands on its levelled pad (site_pad.gd), so it takes the pad's height rather than
-	# whatever ground a ray finds before the pad has been levelled.
-	global_position.y = POSE.y
+	# The tent stands on its levelled pad (site_pad.gd), so it takes the pad's measured height rather
+	# than whatever ground a ray finds before the pad has been levelled.
+	var level := SITE.floor_height(0)
+	if not is_finite(level): return
+	global_position.y = level
 	_landed = true
 
 
