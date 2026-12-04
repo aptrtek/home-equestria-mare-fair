@@ -2,7 +2,7 @@
 
 For Home: Equestria `0.3.2-maredev` (also what 0.3.3 and 0.3.3.1 report).
 
-- **The tent has moved again, to the west edge of town.** 1.4.5 put it on a canal bank, facing the water with no bridge, because its site check didn't know about Ponyville's canals. The tent and balloon now stand on open meadow beside the road round the oval on the west side of town, about 260 m walk from the centre with no water in the way. The ground there is close to level: the mod reshapes it by at most about a quarter of a metre, so there's no step or ridge around the tent. The map marker has moved with it.
+- **The tent has moved again, west of town.** 1.4.5 put it on a canal bank, facing the water with no bridge, because its site check didn't know about Ponyville's canals. The tent and balloon now stand on open meadow beside the north-west road, west of town, about 340 m walk from the centre with no water in the way. The ground there is close to level: the mod reshapes it by at most about 15 cm, so there's no step or ridge around the tent. The map marker has moved with it.
 - **Unfplap support** (from 1.4.5). With [unfplap](https://github.com/rumpcrusader/unfplap) 0.7 or newer installed, the mascots are listed under their own names in unfplap's settings, each with a starting profile you can change there. Soirée is never available, and unfplap's settings can't turn her on. Without unfplap, nothing changes.
 
 ## Worth testing

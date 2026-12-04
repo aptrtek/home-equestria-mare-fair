@@ -16,9 +16,9 @@ const BASKET_SURFACES: Array[int] = [1, 6, 7, 8, 10]
 const STAR_SURFACES: Array[int] = [0, 5]
 const SPOT_ID := "mare_fair_balloon"
 ## On a levelled pad beside the crew's lodge tent (site_pad.gd).
-const POSE := Vector3(-85.9, -12.26, -191.1)
+const POSE := Vector3(-167.7, -16.5, -152.0)
 ## Turned with the tent, so the pair keep the same layout they had at the old site.
-const YAW := 0.03
+const YAW := 2.38
 var _body: StaticBody3D
 var _meet: Marker3D
 var _grounded := false
