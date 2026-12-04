@@ -79,7 +79,7 @@ You can also take one off by hand and carry it. On desktop, look at it and press
 
 ## Other mods
 
-**Unfplap.** When [unfplap](https://github.com/rumpcrusader/unfplap) (0.7 or newer) is installed, Mare Fair registers the mascots with it through its public cross-mod API. They show up under their own names in its settings, and each starts with a profile that fits her character. You can change those profiles there. Soirée is the exception: Mare Fair marks her as never available, and unfplap's settings cannot turn that back on. Without unfplap, nothing changes.
+**Unfplap.** When [unfplap](https://github.com/rumpcrusader/unfplap) (0.7 or newer) is installed, Mare Fair registers the mascots with it through its public cross-mod API. They show up under their own names in its settings, and each starts with a profile that fits her character. You can change those profiles there. Soirée is the exception: Mare Fair marks her as never available, and unfplap's settings cannot turn that back on. If you don't like this, open an issue so I can laugh at you. The source is available so you can do it yourself. Without unfplap, nothing changes.
 
 ## Working on the mod
 
