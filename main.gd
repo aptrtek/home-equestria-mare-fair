@@ -48,6 +48,7 @@ var _dressed: Dictionary = {}
 func _ready() -> void:
 	_add_map_icons()
 	add_child(preload("res://mods/mare_fair/hand_wear.gd").new())
+	add_child(preload("res://mods/mare_fair/unfplap.gd").new())
 	Mods.on_node(PONY, _dress)
 	Mods.world_ready.connect(_on_world)
 	if is_instance_valid(Mods.game): _on_world(Mods.game)

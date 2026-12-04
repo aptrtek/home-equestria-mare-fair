@@ -15,10 +15,10 @@ const ENVELOPE_SURFACES: Array[int] = [2, 3]
 const BASKET_SURFACES: Array[int] = [1, 6, 7, 8, 10]
 const STAR_SURFACES: Array[int] = [0, 5]
 const SPOT_ID := "mare_fair_balloon"
-## On a levelled pad beside the crew's lodge tent (site_pad.gd), away from the hilltop's other tents.
-const POSE := Vector3(199.5, -1.05, -345.0)
-## Door faces back toward Twilight's balloon and the hill path.
-const YAW := -2.15
+## On a levelled pad beside the crew's lodge tent (site_pad.gd).
+const POSE := Vector3(356.5, -13.03, -77.2)
+## Turned with the tent, so the pair keep the same layout they had at the old site.
+const YAW := -1.94
 var _body: StaticBody3D
 var _meet: Marker3D
 var _grounded := false
