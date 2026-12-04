@@ -15,10 +15,8 @@ const ENVELOPE_SURFACES: Array[int] = [2, 3]
 const BASKET_SURFACES: Array[int] = [1, 6, 7, 8, 10]
 const STAR_SURFACES: Array[int] = [0, 5]
 const SPOT_ID := "mare_fair_balloon"
-## On a levelled pad beside the crew's lodge tent (site_pad.gd).
-const POSE := Vector3(356.5, -13.03, -77.2)
-## Turned with the tent, so the pair keep the same layout they had at the old site.
-const YAW := -1.94
+## On a levelled pad beside the crew's lodge tent (site_pad.gd), turned with it; site.gd places both.
+const CAMP := preload("res://mods/mare_fair/site.gd")
 var _body: StaticBody3D
 var _meet: Marker3D
 var _grounded := false
@@ -31,8 +29,8 @@ static func attach(town: Node) -> void:
 	var node := (load("res://mods/mare_fair/balloon.gd") as Script).new() as Node3D
 	node.name = "MareFairBalloon"
 	town.add_child(node)
-	node.global_position = POSE
-	node.rotation.y = YAW
+	node.global_position = CAMP.balloon_position()
+	node.rotation.y = CAMP.balloon_yaw()
 
 
 func _ready() -> void:
@@ -92,9 +90,11 @@ func _basket() -> void:
 
 func _snap_to_ground() -> void:
 	if not is_inside_tree(): return
-	# The balloon stands on its levelled pad (site_pad.gd): the pad's height, not the first ground a
-	# ray finds before the pad has been levelled.
-	global_position.y = POSE.y
+	# The balloon stands on its levelled pad (site_pad.gd): the pad's measured height, not the first
+	# ground a ray finds before the pad has been levelled.
+	var level: float = preload("res://mods/mare_fair/site_pad.gd").floor_height(1)
+	if not is_finite(level): return
+	global_position.y = level
 	_grounded = true
 
 
